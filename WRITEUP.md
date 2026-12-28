@@ -129,6 +129,7 @@ This is a proof-of-concept on a single retail PS5 (CFI-7119 B01X, 14.00). Observ
 
 Selected logs/JSON in `evidence/` (see `SHA256SUMS` for hashes):
 
+- **`evidence/PS5-Blu-Point.mp4`** — demo video supplied by the project owner.
 - **`2026-12-27-blupoint-native-gpu-growth-full-hen-success.log`** — definitive full run:
   - `grow1024`: no tail; `grow2048`: no tail; `grow4096`: `chunks=12` tail at `c2:p101`, 27 targets;
   - forced setup `kBase=0xffffff801765c000`, `k24=0xffffff801768c000`, `readSafe=True`;
