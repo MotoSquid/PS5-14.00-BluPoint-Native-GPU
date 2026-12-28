@@ -24,13 +24,13 @@ The upstream 14.00 exchange (single DHCPv6 dialogue) gives:
 - **Exploit Reply** → GOT leak (`memset`/`_close`) → `libSceLibcInternal` (`LC`) and `libkernel` (`LK`) bases.
 - **ROP overwrite** → a socket bound on TCP `:9020` accepting the host's ROP loader, giving a TCP-pivot into a controlled ROP context.
 
-Our local upstream patches also handle 14.00 packet details (`2001:db8:9f9f:41ff` OOB IA_ADDR, non-zero padding, alternate receive-slot detection `±0x118`, tail padding to `0x718` for `FreeChunk` coalesce reads). Those are retained in the release patch.
+Our patches to the upstream chain also handle 14.00 packet details (`2001:db8:9f9f:41ff` OOB IA_ADDR, non-zero padding, alternate receive-slot detection `±0x118`, tail padding to `0x718` for `FreeChunk` coalesce reads). Those are retained in the release patch.
 
 ## Why a native kernel stage?
 
 Upstream's full chain on ≤13.60 continues into Relapse. On 14.00 Relapse is patched, so upstream stops at a userland notification. Two options existed:
 
-- port the Blue-Point RCE into a browser page and reuse a WebKit→kernel chain, or
+- port the Blu-Point RCE into a browser page and reuse a WebKit→kernel chain, or
 - **stay native**: use the existing libSceNet ROP context to drive the 14.00 GPU kernel stage directly.
 
 The second path avoids WebKit entirely and is a useful second entry point on 14.00. It also exercises the kernel stage outside the WebContent/JS harness.
@@ -123,13 +123,13 @@ This is a proof-of-concept on a single retail PS5 (CFI-7119 B01X, 14.00). Observ
 4. **Network stack left non-standard.** Blu-Point hijacks the `libSceNet` timer callback; Test Internet Connection and network-heavy operations may hang/crash after exploitation. In early native runs the PS5 UI remained stuck on the Test Internet Connection modal; pressing PS/Home or loading HEN worked in later automated runs, but a full power cycle restores normal networking.
 5. **HEN/kstuff timing.** Pre-HEN kstuff frequently fails with `core_main.c line 148` (`kmalloc_add_block`, 1 MiB `M_NOWAIT` after 32 retries) before ShellUI is ready. Post-HEN kstuff retries succeed (observed retry 2: `Welcome To Kstuff NG 1.05`, patched SceShellUI, FPKG patch installed). HEN can also report `shellui:false`; the optional `shellui-toolbox.elf` reset helper recovered it on test 15.
 6. **Upstream 14.00 chain is userland only.** This release adds the 14.00 kernel/ELF path; it does not replace Relapse on ≤13.60.
-7. **No public polish yet.** Host-driven stages are Python-heavy (~200 KB `gpu_native.py`), timing/log-heavy, and validated around one workflow. Treat it as research code.
+7. **Research-grade code.** Host-driven stages are Python-heavy (~200 KB `gpu_native.py`), timing/log-heavy, and validated around one workflow. Treat it as experimental research code.
 
 ## Evidence
 
 Selected logs/JSON in `evidence/` (see `SHA256SUMS` for hashes):
 
-- **`evidence/PS5-Blu-Point.mp4`** — demo video supplied by the project owner (H.264/yuv420p transcode for browser/GitHub playback; original HEVC source remains in the local research evidence).
+- **`evidence/PS5-Blu-Point.mp4`** — demo video supplied by the project owner (H.264/yuv420p transcode for browser/GitHub playback; transcoded from the owner's original HEVC recording).
 - **`evidence/PS5-Blu-Point-demo.gif`** — lightweight inline GIF preview (480×284, 8 fps, 48 colors) rendered directly in the README/mobile GitHub view; full-quality MP4 is linked above. Some GitHub mobile views display MP4 blobs as raw bytes; use the [raw MP4 link](https://github.com/MotoSquid/PS5-14.00-BluPoint-Native-GPU/raw/main/evidence/PS5-Blu-Point.mp4) or a browser to play/download it.
 - **`2026-12-27-blupoint-native-gpu-growth-full-hen-success.log`** — definitive full run:
   - `grow1024`: no tail; `grow2048`: no tail; `grow4096`: `chunks=12` tail at `c2:p101`, 27 targets;
@@ -140,7 +140,7 @@ Selected logs/JSON in `evidence/` (see `SHA256SUMS` for hashes):
   - auto kstuff pre-HEN failed line 148; HEN live `shellui:true`; post-HEN retry 1 failed, retry 2 succeeded (`Welcome To Kstuff NG 1.05`, patched SceShellUI pid 59, FPKG patch installed).
 - **`2026-12-27-blupoint-native-gpu-growth-full-hen-health.json`** — HEN health after that run.
 - **`2026-12-27-blupoint-native-gpu-growth-retry-success.log`** — growth recovery at `grow2048` (chunks=6 tail, hit fd 1024, cred/staticR OK).
-- **`2026-12-27-blupoint-native-gpu-final-success.log` / `final-health.json`** — repeatable boot-time run (`--native-gpu`, strong tail `c2:p564`, 47 targets restored, payloadout=0, HEN live).
+- **`2026-12-27-blupoint-native-gpu-final-success.log` / `2026-12-27-blupoint-native-gpu-final-health.json`** — repeatable boot-time run (`--native-gpu`, strong tail `c2:p564`, 47 targets restored, payloadout=0, HEN live).
 - **`2026-12-27-blupoint-native-gpu-kstuff-live-post-hen.log`** — live post-HEN kstuff success proof.
 - **`2026-12-27-blupoint-native-gpu-growth-dump-stall-crash.log`** — partial dump failure evidence.
 
@@ -165,4 +165,4 @@ python3 -u exploit.py --iface <iface> --firmware 14.00 --target-ip auto \
 
 Original additions in this release (the 14.00 native GPU chain, growth retry, adaptations, docs) are released under **GPL-3.0-or-later** (`LICENSE`).
 
-Upstream `ps5-blu-point` is by **Gl0ttis**; its README states it is released for educational and research purposes but carries no explicit license file — our patch is a derivative that should be redistributed with upstream attribution, and upstream licensing should be confirmed before any formal release. Runtime payloads (`elfldr-v0.28.elf`, kstuff-ng, AniketosHEN 2.1, shellui-toolbox) are third-party works with their own licenses; see `THIRD_PARTY_NOTICES.md`. This write-up is not legal advice.
+Upstream `ps5-blu-point` is by **Gl0ttis**; its README states it is released for educational and research purposes but carries no explicit license file — our patch is a derivative that should be redistributed with upstream attribution, and upstream licensing should be confirmed with the author for future redistribution. Runtime payloads (`elfldr-v0.28.elf`, kstuff-ng, AniketosHEN 2.1, shellui-toolbox) are third-party works with their own licenses; see `THIRD_PARTY_NOTICES.md`. This write-up is not legal advice.

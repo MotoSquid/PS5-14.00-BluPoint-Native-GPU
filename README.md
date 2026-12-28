@@ -4,7 +4,7 @@
 
 This release extends [Gl0ttis/ps5-blu-point](https://github.com/Gl0ttis/ps5-blu-point) with a 14.00 kernel stage that runs directly inside the hijacked `libSceNet` process, without WebKit, User's Guide, or a browser. It is a technical research release — not a polished consumer jailbreak.
 
-See [`WRITEUP.md`](WRITEUP.md) for the full technical narrative, [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for attribution/licensing, and [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) for remaining pre-publish checks.
+See [`WRITEUP.md`](WRITEUP.md) for the full technical narrative, [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for attribution/licensing, and [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) for release follow-up notes.
 
 ## Demo
 
@@ -18,6 +18,7 @@ Full-quality MP4: [`evidence/PS5-Blu-Point.mp4`](evidence/PS5-Blu-Point.mp4) · 
 - **Upstream project base:** `Gl0ttis/ps5-blu-point` commit `87255d23c40d213dd3d157d7add03fa20ce904e9`.
 - **Result:** OOB/GOT leak → TCP `:9020` ROP pivot → native GPU/fd-table growth stage → kernel R/W → ELF payload → auto-sent kstuff + AniketosHEN 2.1 (`HEN_LIVE shellui:true`).
 - **State:** experimental; failure modes can leave the console dead until power cycle.
+- **Repository:** [MotoSquid/PS5-14.00-BluPoint-Native-GPU](https://github.com/MotoSquid/PS5-14.00-BluPoint-Native-GPU) (public, published 2026-12-28).
 - **License:** original additions in this release are **GPL-3.0-or-later** (see `LICENSE`). Upstream `ps5-blu-point` has no explicit license file; see notices.
 
 ## What's in the box
@@ -28,16 +29,16 @@ WRITEUP.md                 technical write-up
 LICENSE                    GPL-3.0 text (original additions)
 THIRD_PARTY_NOTICES.md     upstream, payload and attribution notes
 licenses/                  third-party license texts, credits and shellui helper source
-RELEASE_CHECKLIST.md       pre-publish checklist / open items
+RELEASE_CHECKLIST.md       release checklist / follow-up notes
 patches/
-  blupoint-14.00-native-gpu-v1.patch   diff vs upstream 87255d2 (+ new gpu_native.py)
+  blupoint-14.00-native-gpu-v1.patch   diff vs upstream `87255d2` (+ new gpu_native.py)
 payloads/
   probe757_payload.elf     stock elfldr-v0.28.elf loaded by the native ELF stage
 evidence/
   PS5-Blu-Point.mp4        demo video (H.264 transcode for GitHub playback)
   PS5-Blu-Point-demo.gif   lightweight inline GIF preview (480x284, 8 fps, 48 colors)
   ...                      selected logs and HEN health JSONs
-SHA256SUMS                 hashes of patch, payload and evidence files
+SHA256SUMS                 hashes of release files
 ```
 
 The patch modifies `exploit.py`, `poc.py`, `offsets.py`, `rop.py`, and adds `gpu_native.py` (4,265 lines). The rest of the upstream tree is unchanged.
@@ -48,7 +49,7 @@ The patch modifies `exploit.py`, `poc.py`, `offsets.py`, `rop.py`, and adds `gpu
 - Linux host or headless device with:
   - Python 3 (stdlib only for this chain),
   - root/raw-socket privileges (`CAP_NET_RAW`, UDP 547/546; our tests ran in a privileged container),
-  - a dedicated Layer-2 network / Wi-Fi AP shared with the PS5, with **no competing DHCPv6 or Router Advertisement server** (DHCPv4-only dnsmasq is fine).
+  - a dedicated Layer-2 network / Wi-Fi AP shared with the PS5, with **no competing DHCPv6 or Router Advertisement server** (DHCPv4-only dnsmasq is fine; an ISP router sending its own RAs/DHCPv6 on the same segment is not).
 - HEN artifacts mounted at `/artifacts` if you want auto-HEN (optional for the exploit itself):
   - `/artifacts/kstuff/kstuff-ng-14.00-notf-fpkgp2-p3.elf`
   - `/artifacts/aniketoshen-1400/bootstrapper.elf`
@@ -77,7 +78,7 @@ sudo python3 -u exploit.py \
 # 5. Trigger "Test Internet Connection" on the PS5 (or wait for boot/login trigger)
 ```
 
-For a persistent watcher, mount the HEN artifacts at `/artifacts` and rerun the same command in a loop after every exit. The working research watcher lives in `../run_native_gpu_watcher.sh` in the source workspace; trim its local paths/container setup for your own host.
+For a persistent watcher, mount the HEN artifacts at `/artifacts` and rerun the same command in a loop after every exit. The working research watcher used a privileged container and local paths; adapt it for your own host.
 
 Expected success markers in the log include:
 
@@ -92,13 +93,11 @@ verifyOk=True
 
 ## Known limitations (read before running)
 
-- **Same-L2 network required.** The PS5 must send DHCPv6 Solicit/RA traffic to this host/AP. There must be no competing router/AP on that segment.
+- **Same-L2 network required.** The PS5 must send DHCPv6 Solicit/RA traffic to this host/AP. There must be no other DHCPv6 or Router Advertisement server on that segment.
 - **Network stack is left non-standard.** Blu-Point hijacks a `libSceNet` timer callback; after exploitation, "Test Internet Connection" and network-heavy operations may hang or crash. A full power cycle restores normal networking.
 - **Failures can kill the boot.** Observed during development: boot-specific OOB Advertise rejection, injection report missing, partial 18 MiB donor dump followed by console death, and kstuff pre-HEN failure (`core_main.c line 148`). Fresh power cycles are required between attempts if dead.
 - **kstuff/HEN timing.** Pre-HEN kstuff often fails before ShellUI is ready; `auto_send_hen()` retries kstuff after HEN is live (up to 5 attempts with 3 s gap) and can invoke the optional ShellUI reset helper.
 - **One console.** Only one retail 14.00 console was used. Other consoles/firmwares may behave differently.
-- **Stock payload required at runtime:** `probe757_payload.elf` must sit beside `gpu_native.py`; the patch's ELF stage expects it. It is stock `elfldr-v0.28.elf` (394,568 bytes).
-- **Public release:** https://github.com/MotoSquid/PS5-14.00-BluPoint-Native-GPU (published 2026-12-28). Original additions are GPL-3.0-or-later; see `LICENSE` and third-party notices.
 
 ## Evidence
 
@@ -110,13 +109,13 @@ Selected evidence is in `evidence/`; hashes are in `SHA256SUMS`:
 - `2026-12-27-blupoint-native-gpu-growth-full-hen-success.log` — full growth escalation at `grow4096` → kernel R/W → ELF → HEN → post-HEN kstuff success.
 - `2026-12-27-blupoint-native-gpu-growth-full-hen-health.json` — live HEN health (`shellui:true`).
 - `2026-12-27-blupoint-native-gpu-growth-retry-success.log` — growth retry recovering at `grow2048`.
-- `2026-12-27-blupoint-native-gpu-final-success.log` / `final-health.json` — repeatable boot-time run.
+- `2026-12-27-blupoint-native-gpu-final-success.log` / `2026-12-27-blupoint-native-gpu-final-health.json` — repeatable boot-time run.
 - `2026-12-27-blupoint-native-gpu-kstuff-live-post-hen.log` — kstuff loaded live after HEN.
 - `2026-12-27-blupoint-native-gpu-growth-dump-stall-crash.log` — partial DST dump failure evidence.
 
 ## Credits
 
 - **Gl0ttis / ps5-blu-point** — DHCPv6 pre-auth RCE, upstream exploit and 14.00 offsets.
-- **Kraken / probe757** — 14.00 GPU/fd-table kernel-stage design, offsets and `probe757_payload.elf` (stock `elfldr-v0.28.elf`).
+- **Kraken / probe757** — 14.00 GPU/fd-table kernel-stage design and offsets; `probe757_payload.elf` is stock `elfldr-v0.28.elf` bundled with Kraken.
 - **ps5-payload-dev/elfldr**, **mja00/kstuff-ng**, **AniketosHEN**, **ShellUI toolbox** authors — runtime payloads.
 - See `THIRD_PARTY_NOTICES.md` for full attribution and license notes.
