@@ -26,6 +26,12 @@ All third-party license texts and attribution notices are included under `licens
 - **ShellUI toolbox helper** (`shellui-toolbox.elf`) — optional ShellUI reset/reinject helper from the Kraken artifacts; source included as `licenses/shellui-toolbox.c`.
 - **Kraken/probe757** — MIT where applicable; see README/CREDITS there.
 
+## Related forks / watcher implementations
+
+- **Andrew-dll/ps5-blu-point** — https://github.com/Andrew-dll/ps5-blu-point (default branch `zh-cn`)
+  - Fork of Blu-Point targeting 8.00–13.60 Relapse, with speed tuning and an always-on Linux watcher daemon (`linux/ps5blu-daemon.sh`), `--always-on`/`--hen` modes, log watcher pushing payloads to `:9021`, OpenWrt LuCI plugin, and Windows one-click executable.
+  - Not required by this 14.00 native-GPU chain (which uses `--native-gpu-growth` and its own auto-HEN path), but credited as related Blu-Point watcher/daemon work.
+
 ## Evidence
 
 - Logs and health JSONs under `evidence/` are project test evidence from a retail PS5 14.00 (CFI-7119 B01X).

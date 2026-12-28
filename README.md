@@ -113,9 +113,14 @@ Selected evidence is in `evidence/`; hashes are in `SHA256SUMS`:
 - `2026-12-27-blupoint-native-gpu-kstuff-live-post-hen.log` — kstuff loaded live after HEN.
 - `2026-12-27-blupoint-native-gpu-growth-dump-stall-crash.log` — partial DST dump failure evidence.
 
+## Related work
+
+- [Gl0ttis/ps5-blu-point](https://github.com/Gl0ttis/ps5-blu-point) — upstream Blu-Point DHCPv6 pre-auth RCE and base offsets.
+- [Andrew-dll/ps5-blu-point](https://github.com/Andrew-dll/ps5-blu-point) — fork focused on 8.00–13.60 Relapse with speed tuning, an always-on Linux watcher daemon (`linux/ps5blu-daemon.sh`, `--always-on`/`--hen`), OpenWrt LuCI plugin, and Windows one-click executable. Useful for the classic Relapse entry; this 14.00 native-GPU release uses its own loop watcher and auto-HEN path.
+
 ## Credits
 
 - **Gl0ttis / ps5-blu-point** — DHCPv6 pre-auth RCE, upstream exploit and 14.00 offsets.
 - **Kraken / probe757** — 14.00 GPU/fd-table kernel-stage design and offsets; `probe757_payload.elf` is stock `elfldr-v0.28.elf` bundled with Kraken.
-- **ps5-payload-dev/elfldr**, **mja00/kstuff-ng**, **AniketosHEN**, **ShellUI toolbox** authors — runtime payloads.
+- **Andrew-dll / ps5-blu-point, AniketosHEN, and ps5-payload-dev/elfldr, mja00/kstuff-ng, ShellUI toolbox** authors — related Blu-Point watcher/packaging and runtime payloads.
 - See `THIRD_PARTY_NOTICES.md` for full attribution and license notes.
