@@ -6,6 +6,12 @@ This release extends [Gl0ttis/ps5-blu-point](https://github.com/Gl0ttis/ps5-blu-
 
 See [`WRITEUP.md`](WRITEUP.md) for the full technical narrative, [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for attribution/licensing, and [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) for remaining pre-publish checks.
 
+## Demo
+
+![Blu-Point native GPU chain demo](evidence/PS5-Blu-Point-demo.gif)
+
+Full-quality MP4: [`evidence/PS5-Blu-Point.mp4`](evidence/PS5-Blu-Point.mp4) · [raw MP4 link](https://github.com/MotoSquid/PS5-14.00-BluPoint-Native-GPU/raw/main/evidence/PS5-Blu-Point.mp4)
+
 ## Status
 
 - **Target:** retail PS5 CFI-7119 B01X, firmware **14.00** only (one console used for validation).
@@ -29,6 +35,7 @@ payloads/
   probe757_payload.elf     stock elfldr-v0.28.elf loaded by the native ELF stage
 evidence/
   PS5-Blu-Point.mp4        demo video (H.264 transcode for GitHub playback)
+  PS5-Blu-Point-demo.gif   lightweight inline GIF preview (480x284, 8 fps, 48 colors)
   ...                      selected logs and HEN health JSONs
 SHA256SUMS                 hashes of patch, payload and evidence files
 ```
@@ -98,6 +105,8 @@ verifyOk=True
 Selected evidence is in `evidence/`; hashes are in `SHA256SUMS`:
 
 - [`PS5-Blu-Point.mp4`](evidence/PS5-Blu-Point.mp4) — demo video (owner-supplied; transcoded to H.264/yuv420p for GitHub playback).
+  - [`PS5-Blu-Point-demo.gif`](evidence/PS5-Blu-Point-demo.gif) — lightweight 480×284 GIF preview for inline/mobile viewing; full-quality MP4 above.
+  - If the GitHub mobile app shows raw binary text for the MP4, use the raw link: **[Watch the demo video (raw MP4)](https://github.com/MotoSquid/PS5-14.00-BluPoint-Native-GPU/raw/main/evidence/PS5-Blu-Point.mp4)** or open it in a browser.
 - `2026-12-27-blupoint-native-gpu-growth-full-hen-success.log` — full growth escalation at `grow4096` → kernel R/W → ELF → HEN → post-HEN kstuff success.
 - `2026-12-27-blupoint-native-gpu-growth-full-hen-health.json` — live HEN health (`shellui:true`).
 - `2026-12-27-blupoint-native-gpu-growth-retry-success.log` — growth retry recovering at `grow2048`.
