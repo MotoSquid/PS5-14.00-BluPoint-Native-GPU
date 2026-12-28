@@ -28,7 +28,7 @@ patches/
 payloads/
   probe757_payload.elf     stock elfldr-v0.28.elf loaded by the native ELF stage
 evidence/
-  PS5-Blu-Point.mp4        demo video
+  PS5-Blu-Point.mp4        demo video (H.264 transcode for GitHub playback)
   ...                      selected logs and HEN health JSONs
 SHA256SUMS                 hashes of patch, payload and evidence files
 ```
@@ -97,7 +97,7 @@ verifyOk=True
 
 Selected evidence is in `evidence/`; hashes are in `SHA256SUMS`:
 
-- [`PS5-Blu-Point.mp4`](evidence/PS5-Blu-Point.mp4) — demo video (owner-supplied).
+- [`PS5-Blu-Point.mp4`](evidence/PS5-Blu-Point.mp4) — demo video (owner-supplied; transcoded to H.264/yuv420p for GitHub playback).
 - `2026-12-27-blupoint-native-gpu-growth-full-hen-success.log` — full growth escalation at `grow4096` → kernel R/W → ELF → HEN → post-HEN kstuff success.
 - `2026-12-27-blupoint-native-gpu-growth-full-hen-health.json` — live HEN health (`shellui:true`).
 - `2026-12-27-blupoint-native-gpu-growth-retry-success.log` — growth retry recovering at `grow2048`.
