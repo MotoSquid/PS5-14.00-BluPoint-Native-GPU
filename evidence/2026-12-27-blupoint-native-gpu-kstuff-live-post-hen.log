@@ -1,0 +1,18 @@
+Manual live kstuff test after HEN shellui:true (console already running)
+host: 10.42.0.34:9021
+sent kstuff-ng-14.00-notf-fpkgp2-p3.elf (2073600 bytes) in 0.09s
+
+[KSTUFF] [SceLncUtil] W:\Build\J03984647\vsh\common_lib\lnc_util\src\lnc_util_ipc_client.cpp(382) getAppStatus: LNC_ISOK::0x80940004
+[KSTUFF] Welcome To Kstuff NG 1.05
+[KSTUFF] PlayStation 5 FW: 14.00 (Retail)
+[KSTUFF] By EchoStretch, Drakmor, Pharaoh2k, ArkSama and Fuuko
+[KSTUFF] Patching shellui instance (pid 88)...
+[KSTUFF] Successfully patched SceShellUI (pid 88)
+[KSTUFF] Installing FPKG patch. Please wait...
+[KSTUFF] FPKG patch installed successfully (1/0).
+
+Post-test health:
+9021 True
+5055 True
+9048 True
+{"data":{"name":"AniketosHEN","version":"2.1","api":1,"pin":false,"trust_all":false,"shellui":true,"lang":"en-US"}}
