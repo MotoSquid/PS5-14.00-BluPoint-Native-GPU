@@ -1,6 +1,6 @@
 # Blu-Point on PS5 14.00: a Native GPU Kernel Chain from Pre-Auth DHCPv6 RCE to HEN
 
-*Technical write-up — preview draft; staged on a private GitHub repo for owner review.*
+*Technical write-up — published 2026-12-28.*
 
 ## Abstract
 

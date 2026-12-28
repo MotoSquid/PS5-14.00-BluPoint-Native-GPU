@@ -98,7 +98,7 @@ verifyOk=True
 - **kstuff/HEN timing.** Pre-HEN kstuff often fails before ShellUI is ready; `auto_send_hen()` retries kstuff after HEN is live (up to 5 attempts with 3 s gap) and can invoke the optional ShellUI reset helper.
 - **One console.** Only one retail 14.00 console was used. Other consoles/firmwares may behave differently.
 - **Stock payload required at runtime:** `probe757_payload.elf` must sit beside `gpu_native.py`; the patch's ELF stage expects it. It is stock `elfldr-v0.28.elf` (394,568 bytes).
-- **Preview status:** this tree is mirrored in a private GitHub preview repo for owner review; it has not been announced or made public yet.
+- **Public release:** https://github.com/MotoSquid/PS5-14.00-BluPoint-Native-GPU (published 2026-12-28). Original additions are GPL-3.0-or-later; see `LICENSE` and third-party notices.
 
 ## Evidence
 

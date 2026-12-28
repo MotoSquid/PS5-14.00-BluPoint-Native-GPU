@@ -1,6 +1,6 @@
 # Release checklist — Blu-Point 14.00 native GPU chain
 
-This is the staged preview repository: **`MotoSquid/PS5-14.00-BluPoint-Native-GPU`**, created as a **private** GitHub repo for owner review. It is not announced or public yet; flip its visibility when the owner approves.
+This is the public release repository: **`MotoSquid/PS5-14.00-BluPoint-Native-GPU`**, published 2026-12-28. Remaining items below are follow-ups/known caveats, not publication blockers.
 
 ## Decided
 
@@ -17,7 +17,7 @@ This is the staged preview repository: **`MotoSquid/PS5-14.00-BluPoint-Native-GP
 - [ ] **Code cleanup/review:** remove or keep debug-only modes intentionally (`--native-gpu-smoke`, `--native-gpu-uma`, `--native-gpu-pte`, etc.), confirm no private/local paths or expired credentials in released files. The patch currently contains the full research code (including experimental modes).
 - [ ] **Reproduce from clean clone:** apply patch to a fresh upstream checkout, verify `python3 -m py_compile` and `--help`; no console test was performed for this publication draft.
 - [ ] **Console re-test (owner):** recommended before announcement: fresh boot, `--native-gpu-growth`, record full growth → HEN run and health JSON. No exploit logic was changed for publication staging.
-- [x] Release location/repo name: private GitHub preview `MotoSquid/PS5-14.00-BluPoint-Native-GPU` (make public only after owner review).
+- [x] Release location/repo name: public GitHub repo `MotoSquid/PS5-14.00-BluPoint-Native-GPU` (published 2026-12-28).
 - [ ] **Attribution wording:** confirm names/links in `WRITEUP.md`/`README.md`/`THIRD_PARTY_NOTICES.md` (Gl0ttis, Kraken/probe757, elfldr, kstuff-ng, AniketosHEN, shellui-toolbox).
 - [ ] **Screenshots/video (optional):** add a short demo clip or photo of HEN notification/Toolbox for the write-up, if available.
 - [ ] **Claim wording:** keep “experimental proof-of-concept”; avoid claiming a polished public jailbreak or general 14.10+ support.
